@@ -54,7 +54,7 @@
       max-width: 430px;
       height: 100dvh;
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top, 12px) + 8px) 18px calc(env(safe-area-inset-bottom, 14px) + 12px);
+      padding: calc(env(safe-area-inset-top, 10px) + 6px) 18px calc(env(safe-area-inset-bottom, 12px) + 10px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -66,14 +66,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       z-index: 5;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-size: 14px;
       font-weight: 600;
       color: var(--pink-soft);
@@ -89,12 +89,46 @@
       transition: background 0.3s ease;
     }
 
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Preset Pills */
+    .presets {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .preset-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn.active {
+      background: rgba(244, 114, 182, 0.2);
+      color: var(--pink-soft);
+    }
+
     .pill-counter {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
     }
 
@@ -121,7 +155,7 @@
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -142,7 +176,7 @@
     /* Scene Stage */
     .stage {
       width: 100%;
-      height: 186px;
+      height: 184px;
       border-radius: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -188,13 +222,13 @@
 
     @keyframes steamRise {
       0% { transform: translateY(0) scale(0.9); opacity: 0; }
-      45% { opacity: 0.7; }
+      45% { opacity: 0.75; }
       100% { transform: translateY(-14px) scale(1.15); opacity: 0; }
     }
     .steam { animation: steamRise 2.6s ease-in-out infinite; }
     .steam.s2 { animation-delay: 1.2s; }
 
-    /* Break Scene Status Pill */
+    /* Break Scene Status Pill & Speech Bubble */
     .break-status {
       position: absolute;
       top: 10px;
@@ -211,42 +245,75 @@
       transition: all 0.3s ease;
     }
 
-    /* Break Scene Animations */
+    .scene-speech {
+      position: absolute;
+      top: 14px;
+      right: 92px;
+      background: #23161e;
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      color: #ffe4e6;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 14px 14px 14px 4px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(6px) scale(0.94);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    .scene-speech.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Break Scene Smooth Transitions */
     #doorLeaf {
-      transform-origin: 334px 96px;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 335px 80px;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .door-open #doorLeaf {
-      transform: scaleX(0.18);
+      transform: scaleX(0.14);
     }
 
     #doorLight {
       opacity: 0;
-      transition: opacity 0.7s ease;
+      transition: opacity 0.8s ease;
     }
     .door-open #doorLight {
       opacity: 1;
     }
 
     #nadBreakStanding {
-      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
 
-    #nadBreakSeated {
-      transition: opacity 0.45s ease, transform 0.45s ease;
+    #nadBreakSeatedBack {
+      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #deskCoffee {
-      transition: opacity 0.4s ease;
+      transition: opacity 0.45s ease;
+    }
+
+    @keyframes kissFloat {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      35% { opacity: 1; transform: translateY(-6px) scale(1.05); }
+      100% { transform: translateY(-20px) scale(0.95); opacity: 0; }
+    }
+    .kissing #kissHeart {
+      animation: kissFloat 1.5s ease-out infinite;
     }
 
     @keyframes waveArm {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-18deg); }
+      50% { transform: rotate(-20deg); }
     }
     .waving #nadWaveArm {
-      transform-origin: 22px 66px;
-      animation: waveArm 0.65s ease-in-out infinite;
+      transform-origin: 15px 43px;
+      animation: waveArm 0.6s ease-in-out infinite;
     }
 
     /* Timer Ring */
@@ -256,13 +323,13 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      margin: 2px 0;
+      margin: 0;
     }
 
     .ring-box {
       position: relative;
-      width: 196px;
-      height: 196px;
+      width: 188px;
+      height: 188px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -310,7 +377,7 @@
     }
 
     .time-digits {
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 700;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
@@ -371,7 +438,7 @@
       color: #09090b;
       font-size: 16px;
       font-weight: 700;
-      padding: 15px 20px;
+      padding: 14px 20px;
       border-radius: 16px;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(236, 72, 153, 0.28);
@@ -392,7 +459,7 @@
       color: var(--muted);
       font-size: 14px;
       font-weight: 600;
-      padding: 15px 18px;
+      padding: 14px 18px;
       border-radius: 16px;
       cursor: pointer;
     }
@@ -487,7 +554,14 @@
         <span class="dot"></span>
         <span>Angolo Calmo</span>
       </div>
-      <div class="pill-counter">Sessioni: <strong id="sessionCount">0</strong></div>
+      <div class="top-right">
+        <div class="presets" role="group" aria-label="Durate">
+          <button class="preset-btn active" data-study="25" data-break="5" type="button">25/5</button>
+          <button class="preset-btn" data-study="45" data-break="10" type="button">45/10</button>
+          <button class="preset-btn" data-study="50" data-break="10" type="button">50/10</button>
+        </div>
+        <div class="pill-counter">Sessioni: <strong id="sessionCount">0</strong></div>
+      </div>
     </header>
 
     <!-- Mode Tabs -->
@@ -618,15 +692,17 @@
         </g>
       </svg>
 
-      <!-- SCENE 2: BREAK (Room Door, Nad brings Coffee to Brunette Girl, leaves at 01:10) -->
+      <!-- SCENE 2: BREAK (Door opens, Nad enters, closes door, says "Ti ho portato il caffè", kisses head, sits beside her from behind, exits at 01:10) -->
       <div class="scene hidden" id="sceneBreak">
-        <div class="break-status" id="breakStatusText">☕ Nad porta un caffè caldo...</div>
+        <div class="break-status" id="breakStatusText">☕ Pausa meritata</div>
+        <div class="scene-speech" id="sceneSpeech">Ti ho portato il caffè ☕💕</div>
+
         <svg viewBox="0 0 380 186" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
           <!-- Room Background -->
           <rect width="380" height="186" fill="#171216"/>
           <rect x="0" y="136" width="380" height="50" fill="#21181e"/>
           <!-- Pink Rug -->
-          <ellipse cx="145" cy="164" rx="105" ry="16" fill="#831843" opacity="0.45"/>
+          <ellipse cx="145" cy="164" rx="108" ry="16" fill="#831843" opacity="0.45"/>
 
           <!-- Door Frame (Right) -->
           <rect x="282" y="24" width="54" height="114" rx="4" fill="#fde68a" opacity="0.14"/>
@@ -641,67 +717,70 @@
           </g>
 
           <!-- Desk -->
-          <rect x="44" y="106" width="144" height="8" rx="4" fill="#7c4d2b"/>
-          <rect x="54" y="114" width="7" height="44" fill="#5c371d"/>
-          <rect x="172" y="114" width="7" height="44" fill="#5c371d"/>
+          <rect x="40" y="106" width="166" height="8" rx="4" fill="#7c4d2b"/>
+          <rect x="50" y="114" width="7" height="44" fill="#5c371d"/>
+          <rect x="190" y="114" width="7" height="44" fill="#5c371d"/>
 
           <!-- Pink Laptop on Desk -->
-          <polygon points="74,106 118,106 112,80 68,80" fill="#f472b6"/>
-          <rect x="66" y="104" width="56" height="3" rx="1.5" fill="#fbcfe8"/>
+          <polygon points="68,106 112,106 106,80 62,80" fill="#f472b6"/>
+          <rect x="60" y="104" width="56" height="3" rx="1.5" fill="#fbcfe8"/>
 
-          <!-- Coffee Mug on Desk (appears when Nad sits) -->
+          <!-- Coffee Mug on Desk (appears when Nad sets it down) -->
           <g id="deskCoffee" style="opacity: 0;">
-            <rect x="134" y="92" width="13" height="14" rx="3" fill="#fbcfe8"/>
-            <path d="M147 95 Q152 95 152 99 Q152 103 147 103" fill="none" stroke="#fbcfe8" stroke-width="2"/>
-            <path class="steam" d="M138 89 Q136 83 139 78" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-            <path class="steam s2" d="M143 89 Q145 83 142 78" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="126" y="92" width="13" height="14" rx="3" fill="#fbcfe8"/>
+            <path d="M139 95 Q144 95 144 99 Q144 103 139 103" fill="none" stroke="#fbcfe8" stroke-width="2"/>
+            <path class="steam" d="M130 89 Q128 83 131 78" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="steam s2" d="M135 89 Q137 83 134 78" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
           </g>
 
-          <!-- Second Chair beside her -->
-          <rect x="174" y="116" width="32" height="6" rx="3" fill="#be185d"/>
-          <rect x="198" y="88" width="6" height="32" rx="3" fill="#9d174d"/>
-          <rect x="178" y="122" width="4" height="36" fill="#52525b"/>
-          <rect x="198" y="122" width="4" height="36" fill="#52525b"/>
-
-          <!-- NAD SEATED BESIDE HER (04:47 -> 01:11) -->
-          <g id="nadBreakSeated" transform="translate(166, 52)" style="opacity: 0;">
-            <!-- Legs -->
-            <path d="M22 64 L10 64 L10 92" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-            <ellipse cx="8" cy="94" rx="7" ry="4" fill="#ef4444"/>
-            <!-- Torso (Yellow & Green) -->
-            <rect x="14" y="38" width="22" height="28" rx="8" fill="#eab308"/>
-            <path d="M16 42 L8 54" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>
-            <!-- Head -->
-            <path d="M14 14 C14 3 34 3 34 14 Z" fill="#1e3a8a"/>
-            <circle cx="23" cy="23" r="13" fill="#8d5524"/>
-            <!-- Curly Hair -->
-            <circle cx="15" cy="13" r="5" fill="#271710"/>
-            <circle cx="22" cy="11" r="5.5" fill="#271710"/>
-            <circle cx="30" cy="13" r="5" fill="#271710"/>
-            <circle cx="33" cy="19" r="4.5" fill="#271710"/>
-            <!-- Friendly profile smile toward her -->
-            <circle cx="17" cy="22" r="2" fill="#18181b"/>
-            <path d="M13 28 Q17 31 20 28" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Second Chair beside her (for Nad) -->
+          <g transform="translate(148, 54)">
+            <rect x="12" y="66" width="38" height="6" rx="3" fill="#be185d"/>
+            <rect x="16" y="72" width="5" height="34" fill="#52525b"/>
+            <rect x="41" y="72" width="5" height="34" fill="#52525b"/>
           </g>
 
-          <!-- BRUNETTE GIRL SEATED FROM BEHIND -->
-          <g transform="translate(74, 54)">
-            <!-- Chair Back & Legs -->
+          <!-- BRUNETTE GIRL SEATED FROM BEHIND (Left Chair) -->
+          <g transform="translate(68, 54)">
+            <!-- Chair -->
             <rect x="12" y="66" width="38" height="6" rx="3" fill="#ec4899"/>
             <rect x="16" y="72" width="5" height="34" fill="#52525b"/>
             <rect x="41" y="72" width="5" height="34" fill="#52525b"/>
-            <!-- Torso / Cozy Pink Sweater -->
+            <!-- Cozy Pink Sweater (back) -->
             <path d="M13 38 C13 31 49 31 49 38 L52 66 L10 66 Z" fill="#f472b6"/>
             <!-- Head & Long Brunette Hair from behind -->
             <circle cx="31" cy="19" r="14" fill="#3b2316"/>
             <path d="M16 18 C15 34 16 50 19 57 C25 59 37 59 43 57 C46 50 47 34 46 18 C44 6 18 6 16 18 Z" fill="#2c1810"/>
-            <!-- Hair Shine & Pink Hair Clip -->
+            <!-- Hair Shine & Pink Clip -->
             <path d="M23 14 Q31 12 39 14" fill="none" stroke="#5c3826" stroke-width="2" stroke-linecap="round"/>
             <rect x="36" y="24" width="7" height="3" rx="1.5" fill="#fbcfe8"/>
           </g>
 
-          <!-- NAD STANDING / WALKING IN & OUT (05:00->04:48 and 01:10->00:00) -->
-          <g id="nadBreakStanding" transform="translate(295, 50)">
+          <!-- NAD SEATED BESIDE HER FROM BEHIND (Right Chair) -->
+          <g id="nadBreakSeatedBack" transform="translate(148, 54)" style="opacity: 0;">
+            <!-- Torso from behind (Yellow shirt + Green sleeves) -->
+            <path d="M13 38 C13 31 49 31 49 38 L52 66 L10 66 Z" fill="#eab308"/>
+            <path d="M13 38 L8 58 L15 60 L18 42 Z" fill="#16a34a"/>
+            <path d="M49 38 L54 58 L47 60 L44 42 Z" fill="#16a34a"/>
+            <!-- Head from behind: Navy cap + Curly Dark Brown Hair -->
+            <circle cx="31" cy="20" r="14" fill="#23120b"/>
+            <circle cx="20" cy="22" r="6" fill="#23120b"/>
+            <circle cx="42" cy="22" r="6" fill="#23120b"/>
+            <circle cx="24" cy="28" r="5.5" fill="#23120b"/>
+            <circle cx="31" cy="29" r="5.5" fill="#23120b"/>
+            <circle cx="38" cy="28" r="5.5" fill="#23120b"/>
+            <!-- Navy Cap (back view) -->
+            <path d="M17 18 C17 5 45 5 45 18 Z" fill="#1e3a8a"/>
+            <rect x="26" y="15" width="10" height="3" rx="1.5" fill="#93c5fd"/>
+          </g>
+
+          <!-- Floating Heart when Nad kisses the top of her head -->
+          <g id="kissHeart" style="opacity: 0;" transform="translate(116, 48)">
+            <path d="M8 14 C8 14 0 8.5 0 4 C0 1.8 1.8 0 4 0 C5.5 0 7 0.9 8 2.2 C9 0.9 10.5 0 12 0 C14.2 0 16 1.8 16 4 C16 8.5 8 14 8 14 Z" fill="#fb7185"/>
+          </g>
+
+          <!-- NAD STANDING / ENTERING / KISSING HEAD / EXITING -->
+          <g id="nadBreakStanding" transform="translate(302, 50)">
             <!-- Legs -->
             <rect x="16" y="68" width="8" height="32" rx="4" fill="#2563eb"/>
             <rect x="27" y="68" width="8" height="32" rx="4" fill="#2563eb"/>
@@ -709,12 +788,12 @@
             <ellipse cx="31" cy="101" rx="7" ry="4" fill="#ef4444"/>
             <!-- Torso -->
             <rect x="13" y="38" width="24" height="33" rx="8" fill="#eab308"/>
-            <!-- Left Arm (waves at 01:10) -->
+            <!-- Left Arm -->
             <g id="nadWaveArm">
               <path d="M15 43 L4 60" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>
               <circle cx="4" cy="61" r="4" fill="#8d5524"/>
             </g>
-            <!-- Right Arm + Coffee Tray/Mug when entering -->
+            <!-- Right Arm + Coffee Mug when entering -->
             <path d="M36 43 L45 58" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>
             <g id="nadCarriedCoffee">
               <rect x="39" y="46" width="12" height="13" rx="2.5" fill="#fbcfe8"/>
@@ -754,7 +833,7 @@
 
     <!-- Encouragement Phrase -->
     <div class="quote-card">
-      <p class="quote-text" id="quoteText">Un paragrafo alla volta: stai andando benissimo.</p>
+      <p class="quote-text" id="quoteText">Stai scrivendo o sei su TikTok?</p>
       <button class="quote-refresh" id="btnNextQuote" type="button" aria-label="Nuova frase">↻</button>
     </div>
 
@@ -773,7 +852,7 @@
 
   <!-- NAD CORNER MASCOT (Half-bust SVG, appears 5s after Start in Study mode) -->
   <div class="nad-corner" id="nadCorner">
-    <div class="nad-bubble" id="nadBubble">Forza! Un passo alla volta ✨</div>
+    <div class="nad-bubble" id="nadBubble">Stai scrivendo o sei su TikTok? 👀</div>
     <svg viewBox="0 0 170 195" width="132" height="150">
       <!-- Navy Cap on back of head -->
       <path d="M44 58 C44 16 126 16 126 58 Z" fill="#23395d"/>
@@ -853,29 +932,30 @@
 
   <script>
     (function () {
-      const STUDY_SECONDS = 25 * 60;
-      const BREAK_SECONDS = 5 * 60;
       const CIRCUMFERENCE = 2 * Math.PI * 88;
 
       const QUOTES = [
-        "Un paragrafo alla volta: stai andando benissimo.",
+        "Stai scrivendo o sei su TikTok?",
+        "Un paragrafo alla volta e questa tesi prende forma ✨",
+        "Chiudi i reel per 25 minuti: poi c'è la pausa caffè ☕",
         "Non serve che sia perfetto oggi, basta che vada avanti.",
-        "Ogni riga scritta è un passo più vicino alla laurea.",
-        "Respira, mantieni il ritmo: hai tutto sotto controllo.",
-        "Anche 25 minuti fatti bene valgono tantissimo.",
-        "Sei più brava e preparata di quanto pensi."
+        "Ogni pagina scritta è un passo più vicino alla corona d'alloro 🌿",
+        "Sei più brava e preparata di quanto pensi, forza!",
+        "Mani sulla tastiera, testa sul capitolo: spacchi tutto 💪"
       ];
 
       const NAD_POSES = [
-        { pose: "posePoint", wink: false, text: "Controllo qualità tesi in corso! ☝️" },
-        { pose: "poseWave",  wink: true,  text: "Ehi! Forza che spacchi! 👋" },
-        { pose: "poseThumb", wink: true,  text: "Super ritmo, continua così! 👍" },
-        { pose: "poseLens",  wink: false, text: "Controllo refusi... tutto perfetto! 🔍" }
+        { pose: "poseLens",  wink: false, text: "Stai scrivendo o sei su TikTok? 🔍" },
+        { pose: "posePoint", wink: false, text: "Occhio al capitolo, ti tengo d'occhio! ☝️" },
+        { pose: "poseWave",  wink: true,  text: "Ehi! Forza che stai andando alla grande! 👋" },
+        { pose: "poseThumb", wink: true,  text: "Super ritmo, continua così! 👍" }
       ];
 
+      let studyMinutes = 25;
+      let breakMinutes = 5;
       let mode = "study"; // "study" | "break"
-      let totalSeconds = STUDY_SECONDS;
-      let remainingSeconds = STUDY_SECONDS;
+      let totalSeconds = studyMinutes * 60;
+      let remainingSeconds = totalSeconds;
       let isRunning = false;
       let intervalId = null;
       let quoteIndex = 0;
@@ -892,6 +972,7 @@
       const body = document.body;
       const appRoot = document.getElementById("appRoot");
       const sessionCountEl = document.getElementById("sessionCount");
+      const presetBtns = document.querySelectorAll(".preset-btn");
       const tabStudy = document.getElementById("tabStudy");
       const tabBreak = document.getElementById("tabBreak");
       const sceneStudy = document.getElementById("sceneStudy");
@@ -909,10 +990,12 @@
 
       // Break scene elements
       const breakStatusText = document.getElementById("breakStatusText");
+      const sceneSpeech = document.getElementById("sceneSpeech");
       const nadBreakStanding = document.getElementById("nadBreakStanding");
-      const nadBreakSeated = document.getElementById("nadBreakSeated");
+      const nadBreakSeatedBack = document.getElementById("nadBreakSeatedBack");
       const deskCoffee = document.getElementById("deskCoffee");
       const nadCarriedCoffee = document.getElementById("nadCarriedCoffee");
+      const kissHeart = document.getElementById("kissHeart");
 
       sessionCountEl.textContent = sessions;
 
@@ -923,56 +1006,86 @@
       }
 
       function updateRing() {
-        const ratio = remainingSeconds / totalSeconds;
+        const ratio = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
         const offset = CIRCUMFERENCE * (1 - ratio);
         ringProgress.style.strokeDashoffset = offset.toFixed(2);
       }
 
+      function updateTabLabels() {
+        tabStudy.textContent = `Studio · ${studyMinutes}m`;
+        tabBreak.textContent = `Pausa · ${breakMinutes}m`;
+      }
+
       function updateBreakChoreography() {
         if (mode !== "break") return;
-        const elapsed = BREAK_SECONDS - remainingSeconds; // 0 to 300
+        const breakTotalSec = breakMinutes * 60;
+        const elapsed = breakTotalSec - remainingSeconds;
 
-        // Reset helper classes
-        sceneBreak.classList.remove("door-open", "waving");
+        sceneBreak.classList.remove("door-open", "waving", "kissing");
+        sceneSpeech.classList.remove("show");
+        kissHeart.style.opacity = "0";
 
-        if (elapsed < 12) {
-          // 05:00 -> 04:49: Door opens, Nad enters carrying coffee
+        if (elapsed < 4) {
+          // Step 1 (0-3s): Door opens and Nad steps inside with coffee
           sceneBreak.classList.add("door-open");
-          nadBreakSeated.style.opacity = "0";
+          nadBreakSeatedBack.style.opacity = "0";
           deskCoffee.style.opacity = "0";
           nadCarriedCoffee.style.opacity = "1";
           nadBreakStanding.style.opacity = "1";
-          const x = elapsed < 3 ? 295 : 210;
+          const x = elapsed < 2 ? 298 : 235;
           nadBreakStanding.setAttribute("transform", `translate(${x}, 50)`);
-          breakStatusText.textContent = "☕ Nad entra con un caffè caldo...";
-        } else if (remainingSeconds > 70) {
-          // 04:48 -> 01:11: Door closes, coffee on desk, Nad sits beside her
-          nadBreakStanding.style.opacity = "0";
-          nadBreakSeated.style.opacity = "1";
-          deskCoffee.style.opacity = "1";
-          breakStatusText.textContent = "💕 In pausa insieme";
-        } else {
-          // 01:10 -> 00:00: Nad stands up, waves goodbye and exits through door
-          nadBreakSeated.style.opacity = "0";
+          breakStatusText.textContent = "🚪 Si apre la porta...";
+        } else if (elapsed < 8) {
+          // Step 2 (4-7s): Nad closes the door behind him and walks toward her
+          nadBreakSeatedBack.style.opacity = "0";
+          deskCoffee.style.opacity = "0";
+          nadCarriedCoffee.style.opacity = "1";
+          nadBreakStanding.style.opacity = "1";
+          nadBreakStanding.setAttribute("transform", "translate(152, 50)");
+          breakStatusText.textContent = "🚪 Chiude la porta ed entra...";
+        } else if (elapsed < 15) {
+          // Step 3 (8-14s): Sets coffee down, leans in to kiss top of her head, says "Ti ho portato il caffè"
+          nadBreakSeatedBack.style.opacity = "0";
           deskCoffee.style.opacity = "1";
           nadCarriedCoffee.style.opacity = "0";
           nadBreakStanding.style.opacity = "1";
+          nadBreakStanding.setAttribute("transform", "translate(114, 54) rotate(-14 25 50)");
+          sceneBreak.classList.add("kissing");
+          kissHeart.style.opacity = "1";
+          sceneSpeech.textContent = "Ti ho portato il caffè ☕💕";
+          sceneSpeech.classList.add("show");
+          breakStatusText.textContent = "💕 Ti ho portato il caffè";
+        } else if (remainingSeconds > 70) {
+          // Step 4 (from 15s until 01:10): Nad sits beside her on the chair, seen from behind
+          nadBreakStanding.style.opacity = "0";
+          nadBreakSeatedBack.style.opacity = "1";
+          deskCoffee.style.opacity = "1";
+          breakStatusText.textContent = "☕ In pausa insieme";
+        } else if (remainingSeconds > 63) {
+          // Step 5 (01:10 -> 01:04): Nad stands up and waves goodbye
+          nadBreakSeatedBack.style.opacity = "0";
+          deskCoffee.style.opacity = "1";
+          nadCarriedCoffee.style.opacity = "0";
+          nadBreakStanding.style.opacity = "1";
+          nadBreakStanding.setAttribute("transform", "translate(166, 50)");
           sceneBreak.classList.add("door-open", "waving");
-
-          if (remainingSeconds > 62) {
-            // Stands beside desk waving (01:10 -> 01:03)
-            nadBreakStanding.setAttribute("transform", "translate(198, 50)");
-            breakStatusText.textContent = "👋 A dopo, buon lavoro!";
-          } else if (remainingSeconds > 55) {
-            // Walks toward open door
-            nadBreakStanding.setAttribute("transform", "translate(292, 50)");
-            breakStatusText.textContent = "👋 A dopo, buon lavoro!";
-          } else {
-            // Exited & door closed
-            sceneBreak.classList.remove("door-open", "waving");
-            nadBreakStanding.style.opacity = "0";
-            breakStatusText.textContent = "☕ Caffè pronto per ripartire";
-          }
+          sceneSpeech.textContent = "A dopo, buon lavoro! 👋";
+          sceneSpeech.classList.add("show");
+          breakStatusText.textContent = "👋 A dopo, buon lavoro!";
+        } else if (remainingSeconds > 56) {
+          // Step 6 (01:03 -> 00:57): Walks out through open door
+          nadBreakSeatedBack.style.opacity = "0";
+          deskCoffee.style.opacity = "1";
+          nadBreakStanding.style.opacity = "1";
+          nadBreakStanding.setAttribute("transform", "translate(296, 50)");
+          sceneBreak.classList.add("door-open", "waving");
+          breakStatusText.textContent = "👋 Esce dalla stanza...";
+        } else {
+          // Step 7 (00:56 -> 00:00): Door closed, coffee steaming on desk
+          nadBreakSeatedBack.style.opacity = "0";
+          nadBreakStanding.style.opacity = "0";
+          deskCoffee.style.opacity = "1";
+          breakStatusText.textContent = "☕ Caffè pronto per ripartire";
         }
       }
 
@@ -1019,7 +1132,6 @@
       function scheduleNadForStudy() {
         clearNadTimers();
         if (nadDisabled || mode !== "study" || !isRunning) return;
-        // Appears 5 seconds after pressing Start
         nadStartTimeout = setTimeout(() => {
           showNadCorner();
           nadPeriodicInterval = setInterval(showNadCorner, 4 * 60 * 1000);
@@ -1052,8 +1164,8 @@
           sceneStudy.classList.remove("hidden");
           sceneBreak.classList.add("hidden");
           modeLabel.textContent = "Studio";
-          totalSeconds = STUDY_SECONDS;
-          remainingSeconds = STUDY_SECONDS;
+          totalSeconds = studyMinutes * 60;
+          remainingSeconds = totalSeconds;
         } else {
           body.classList.remove("mode-study");
           body.classList.add("mode-break");
@@ -1062,11 +1174,19 @@
           sceneStudy.classList.add("hidden");
           sceneBreak.classList.remove("hidden");
           modeLabel.textContent = "Pausa";
-          totalSeconds = BREAK_SECONDS;
-          remainingSeconds = BREAK_SECONDS;
+          totalSeconds = breakMinutes * 60;
+          remainingSeconds = totalSeconds;
           hideNadCorner();
         }
         render();
+      }
+
+      function applyPreset(newStudy, newBreak, clickedBtn) {
+        studyMinutes = newStudy;
+        breakMinutes = newBreak;
+        presetBtns.forEach((btn) => btn.classList.toggle("active", btn === clickedBtn));
+        updateTabLabels();
+        setMode(mode);
       }
 
       function startTimer() {
@@ -1081,7 +1201,6 @@
             remainingSeconds--;
             render();
           } else {
-            // Session finished
             if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
             if (mode === "study") {
               sessions++;
@@ -1112,6 +1231,14 @@
       }
 
       // Event Listeners
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const s = parseInt(btn.dataset.study, 10);
+          const b = parseInt(btn.dataset.break, 10);
+          applyPreset(s, b, btn);
+        });
+      });
+
       btnStartPause.addEventListener("click", () => {
         if (isRunning) pauseTimer();
         else startTimer();
@@ -1137,6 +1264,7 @@
       });
 
       // Init
+      updateTabLabels();
       updateNadToggleUI();
       render();
     })();
