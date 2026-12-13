@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Study with Nad" />
+  <meta name="apple-mobile-web-app-title" content="Study with Olly" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='%2309090b'/%3E%3Ccircle cx='90' cy='96' r='56' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='96' r='44' fill='%23121216'/%3E%3Cpath d='M90 66v30l20 12' fill='none' stroke='%23fbcfe8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='90' cy='96' r='6' fill='%23f472b6'/%3E%3Crect x='78' y='24' width='24' height='10' rx='5' fill='%23f472b6'/%3E%3Cpath d='M132 46c0-6 8-6 8 0 0 5-8 10-8 10s-8-5-8-10c0-6 8-6 8 0z' fill='%23fda4af'/%3E%3C/svg%3E" />
   <meta name="theme-color" content="#09090b" />
-  <title>Study with Nad</title>
+  <title>Study with Olly</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='%2309090b'/%3E%3Ccircle cx='90' cy='96' r='56' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='96' r='44' fill='%23121216'/%3E%3Cpath d='M90 66v30l20 12' fill='none' stroke='%23fbcfe8' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='90' cy='96' r='6' fill='%23f472b6'/%3E%3Crect x='78' y='24' width='24' height='10' rx='5' fill='%23f472b6'/%3E%3Cpath d='M132 46c0-6 8-6 8 0 0 5-8 10-8 10s-8-5-8-10c0-6 8-6 8 0z' fill='%23fda4af'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -64,9 +64,7 @@
       text-align: center;
     }
 
-    body.not-iphone .iphone-gate {
-      display: flex;
-    }
+    body.not-iphone .iphone-gate { display: flex; }
 
     body.not-iphone .app,
     body.not-iphone .nad-corner {
@@ -155,9 +153,7 @@
       border-radius: 12px;
     }
 
-    .ios-install-tip.show {
-      display: flex;
-    }
+    .ios-install-tip.show { display: flex; }
 
     .ios-tip-close {
       border: none;
@@ -358,17 +354,13 @@
       transform-origin: 335px 80px;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .door-open #doorLeaf {
-      transform: scaleX(0.14);
-    }
+    .door-open #doorLeaf { transform: scaleX(0.14); }
 
     #doorLight {
       opacity: 0;
       transition: opacity 0.8s ease;
     }
-    .door-open #doorLight {
-      opacity: 1;
-    }
+    .door-open #doorLight { opacity: 1; }
 
     #nadBreakStanding {
       transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
@@ -378,18 +370,14 @@
       transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #deskCoffee {
-      transition: opacity 0.45s ease;
-    }
+    #deskCoffee { transition: opacity 0.45s ease; }
 
     @keyframes kissFloat {
       0% { transform: translateY(0) scale(0.7); opacity: 0; }
       35% { opacity: 1; transform: translateY(-6px) scale(1.05); }
       100% { transform: translateY(-20px) scale(0.95); opacity: 0; }
     }
-    .kissing #kissHeart {
-      animation: kissFloat 1.5s ease-out infinite;
-    }
+    .kissing #kissHeart { animation: kissFloat 1.5s ease-out infinite; }
 
     @keyframes waveArm {
       0%, 100% { transform: rotate(0deg); }
@@ -502,9 +490,7 @@
       justify-content: center;
     }
 
-    .quote-refresh:active {
-      transform: scale(0.92);
-    }
+    .quote-refresh:active { transform: scale(0.92); }
 
     .controls {
       display: grid;
@@ -530,14 +516,12 @@
       box-shadow: 0 8px 24px rgba(251, 113, 133, 0.25);
     }
 
-    .btn-main:active {
-      transform: scale(0.97);
-    }
+    .btn-main:active { transform: scale(0.97); }
 
     .btn-reset {
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--muted);
+      color: #d4d4d8;
       font-size: 14px;
       font-weight: 600;
       padding: 14px 18px;
@@ -545,9 +529,7 @@
       cursor: pointer;
     }
 
-    .btn-reset:active {
-      transform: scale(0.96);
-    }
+    .btn-reset:active { transform: scale(0.96); }
 
     .bottom-bar {
       display: flex;
@@ -576,9 +558,10 @@
       border-color: rgba(255, 255, 255, 0.1);
     }
 
+    /* Nad non blocca MAI i tocchi: pointer-events sempre disattivati */
     .nad-corner {
       position: fixed;
-      right: 10px;
+      right: 16px;
       bottom: calc(env(safe-area-inset-bottom, 10px) + 42px);
       width: 138px;
       z-index: 20;
@@ -588,10 +571,11 @@
       transition: transform 0.7s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.45s ease;
     }
 
+    .nad-corner * { pointer-events: none; }
+
     .nad-corner.visible {
       transform: translateY(0) rotate(0deg) scale(1);
       opacity: 1;
-      pointer-events: auto;
     }
 
     .nad-bubble {
@@ -629,7 +613,7 @@
   <div class="iphone-gate" id="iphoneGate">
     <div class="gate-card">
       <div class="gate-badge">Solo per iPhone</div>
-      <h1 class="gate-title">Study with Nad</h1>
+      <h1 class="gate-title">Study with Olly</h1>
       <p class="gate-desc">Questa Web App è progettata esclusivamente per l'uso su iPhone.</p>
       <div class="gate-steps">
         <div><strong>1.</strong> Apri questo link da <strong>Safari</strong> sul tuo iPhone.</div>
@@ -647,7 +631,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="dot"></span>
-        <span>Study with Nad</span>
+        <span>Study with Olly</span>
       </div>
       <div class="top-right">
         <div class="presets" role="group" aria-label="Durate">
@@ -882,7 +866,7 @@
     </div>
 
     <div class="quote-card">
-      <p class="quote-text" id="quoteText">Stai scrivendo o sei su TikTok?</p>
+      <p class="quote-text" id="quoteText">Un paragrafo alla volta e questa tesi prende forma ✨</p>
       <button class="quote-refresh" id="btnNextQuote" type="button" aria-label="Nuova frase">↻</button>
     </div>
 
@@ -898,7 +882,7 @@
   </div>
 
   <div class="nad-corner" id="nadCorner">
-    <div class="nad-bubble" id="nadBubble">Stai scrivendo o sei su TikTok? 👀</div>
+    <div class="nad-bubble" id="nadBubble">Stai scrivendo o sei su TikTok? 🔍</div>
     <svg viewBox="0 0 170 195" width="132" height="150">
       <circle cx="38" cy="86" r="11" fill="#e59856"/>
       <circle cx="132" cy="86" r="11" fill="#e59856"/>
@@ -992,8 +976,8 @@
 
       const CIRCUMFERENCE = 2 * Math.PI * 88;
 
-      const QUOTES = [
-        "Stai scrivendo o sei su TikTok?",
+      // Frasi per lo studio (la frase "TikTok" resta solo nel fumetto di Nad)
+      const STUDY_QUOTES = [
         "Un paragrafo alla volta e questa tesi prende forma ✨",
         "Chiudi i reel per 25 minuti: poi c'è la pausa caffè ☕",
         "Non serve che sia perfetto oggi, basta che vada avanti.",
@@ -1002,11 +986,31 @@
         "Mani sulla tastiera, testa sul capitolo: spacchi tutto 💪"
       ];
 
-      const NAD_POSES = [
-        { pose: "poseLens",  wink: false, text: "Stai scrivendo o sei su TikTok? 🔍" },
-        { pose: "poseWave",  wink: true,  text: "Ehi! Forza che stai andando alla grande! 👋" },
-        { pose: "poseThumb", wink: true,  text: "Super ritmo, continua così! 👍" }
+      // Frasi per la pausa
+      const BREAK_QUOTES = [
+        "Nad ti ha portato il caffè ☕",
+        "Respira, bevi e stai un attimo ferma 🌿",
+        "Bevi un po' d'acqua 💧",
+        "Alzati e stiracchiati, te lo meriti.",
+        "Guarda lontano per 20 secondi: riposa gli occhi 👀",
+        "Niente telefono: questa pausa è solo tua 💕"
       ];
+
+      // Prima apparizione (a 24:50): sempre questa
+      const NAD_FIRST = { pose: "poseLens", wink: false, text: "Stai scrivendo o sei su TikTok? 🔍" };
+
+      // Apparizioni casuali durante la sessione
+      const NAD_POSES = [
+        { pose: "poseWave",  wink: true,  text: "Ehi! Forza che stai andando alla grande! 👋" },
+        { pose: "poseThumb", wink: true,  text: "Super ritmo, continua così! 👍" },
+        { pose: "poseWave",  wink: true,  text: "Un paragrafo alla volta, non serve fare tutto adesso." },
+        { pose: "poseThumb", wink: true,  text: "Stai andando bene, tieni il ritmo ancora un po'." },
+        { pose: "poseLens",  wink: false, text: "Raddrizza la schiena." },
+        { pose: "poseLens",  wink: false, text: "Stai scrivendo o sei su TikTok? 🔍" }
+      ];
+
+      // Verso fine sessione (ultimo minuto)
+      const NAD_END = { pose: "poseThumb", wink: true, text: "Manca pochissimo alla pausa, resisti. 💪" };
 
       let studyMinutes = 25;
       let breakMinutes = 5;
@@ -1018,13 +1022,15 @@
       let intervalId = null;
       let wakeLock = null;
       let quoteIndex = 0;
+      let celebrate = false;
       let sessions = parseInt(localStorage.getItem("tesi_sessions") || "0", 10);
 
       let nadDisabled = localStorage.getItem("tesi_nad_disabled") === "1";
-      let nadStartTimeout = null;
+      let nadTimeout = null;
       let nadHideTimeout = null;
-      let nadPeriodicInterval = null;
-      let nadPoseIdx = 0;
+      let nadLastIdx = -1;
+      let nadEndShown = false;
+      let nadEndTimeout = null;
 
       const body = document.body;
       const appRoot = document.getElementById("appRoot");
@@ -1053,6 +1059,20 @@
       const kissHeart = document.getElementById("kissHeart");
 
       sessionCountEl.textContent = sessions;
+
+      function currentQuotes() {
+        return mode === "break" ? BREAK_QUOTES : STUDY_QUOTES;
+      }
+
+      function setQuote(i) {
+        const list = currentQuotes();
+        quoteIndex = ((i % list.length) + list.length) % list.length;
+        quoteText.textContent = list[quoteIndex];
+      }
+
+      function rand(minMs, maxMs) {
+        return minMs + Math.random() * (maxMs - minMs);
+      }
 
       async function requestWakeLock() {
         try {
@@ -1104,13 +1124,22 @@
           nadBreakStanding.style.opacity = "1";
           const x = elapsed < 2 ? 298 : 235;
           nadBreakStanding.setAttribute("transform", `translate(${x}, 50)`);
+          if (celebrate) {
+            sceneSpeech.textContent = "Sessione completata! 🎉";
+            sceneSpeech.classList.add("show");
+          }
         } else if (elapsed < 8) {
           nadBreakSeatedBack.style.opacity = "0";
           deskCoffee.style.opacity = "0";
           nadCarriedCoffee.style.opacity = "1";
           nadBreakStanding.style.opacity = "1";
           nadBreakStanding.setAttribute("transform", "translate(152, 50)");
+          if (celebrate) {
+            sceneSpeech.textContent = "Bravissima! Pausa meritata 👏";
+            sceneSpeech.classList.add("show");
+          }
         } else if (elapsed < 15) {
+          celebrate = false;
           nadBreakSeatedBack.style.opacity = "0";
           deskCoffee.style.opacity = "1";
           nadCarriedCoffee.style.opacity = "0";
@@ -1157,22 +1186,30 @@
       }
 
       function clearNadTimers() {
-        clearTimeout(nadStartTimeout);
+        clearTimeout(nadTimeout);
         clearTimeout(nadHideTimeout);
-        clearInterval(nadPeriodicInterval);
-        nadStartTimeout = null;
+        clearTimeout(nadEndTimeout);
+        nadEndTimeout = null;
+        nadTimeout = null;
         nadHideTimeout = null;
-        nadPeriodicInterval = null;
       }
 
       function hideNadCorner() {
         nadCorner.classList.remove("visible");
       }
 
-      function showNadCorner() {
+      function pickRandomNad() {
+        let idx;
+        do {
+          idx = Math.floor(Math.random() * NAD_POSES.length);
+        } while (idx === nadLastIdx && NAD_POSES.length > 1);
+        nadLastIdx = idx;
+        return NAD_POSES[idx];
+      }
+
+      function showNadCorner(forcedItem) {
         if (nadDisabled || mode !== "study" || !isRunning) return;
-        const item = NAD_POSES[nadPoseIdx % NAD_POSES.length];
-        nadPoseIdx++;
+        const item = forcedItem || pickRandomNad();
 
         ["poseThumb", "poseWave", "poseLens"].forEach((id) => {
           document.getElementById(id).style.display = id === item.pose ? "block" : "none";
@@ -1186,18 +1223,41 @@
         nadHideTimeout = setTimeout(hideNadCorner, 5500);
       }
 
+      // Prima apparizione a 24:50, poi casuale ogni 3-6 minuti
+      function scheduleNextNad(delay, isFirst) {
+        clearTimeout(nadTimeout);
+        nadTimeout = setTimeout(() => {
+          if (isFirst) {
+            showNadCorner(NAD_FIRST);
+          } else if (remainingSeconds > 75) {
+            // negli ultimi ~75 secondi parla solo la frase di fine sessione
+            showNadCorner();
+          }
+          scheduleNextNad(rand(3 * 60 * 1000, 6 * 60 * 1000), false);
+        }, delay);
+      }
+
       function scheduleNadForStudy() {
         clearNadTimers();
         if (nadDisabled || mode !== "study" || !isRunning) return;
-        nadStartTimeout = setTimeout(() => {
-          showNadCorner();
-          nadPeriodicInterval = setInterval(showNadCorner, 4 * 60 * 1000);
-        }, 5000);
+        const firstAtRemaining = totalSeconds - 10;
+        if (remainingSeconds > firstAtRemaining) {
+          scheduleNextNad((remainingSeconds - firstAtRemaining) * 1000, true);
+        } else {
+          scheduleNextNad(rand(3 * 60 * 1000, 6 * 60 * 1000), false);
+        }
+        // frase di fine sessione: quando manca 1 minuto
+        if (!nadEndShown && remainingSeconds > 60) {
+          nadEndTimeout = setTimeout(() => {
+            nadEndShown = true;
+            showNadCorner(NAD_END);
+          }, (remainingSeconds - 60) * 1000);
+        }
       }
 
       function updateNadToggleUI() {
         if (nadDisabled) {
-          btnToggleNad.textContent = "Attiva Nad";
+          btnToggleNad.textContent = "Riattiva Nad";
           btnToggleNad.classList.add("off");
           clearNadTimers();
           hideNadCorner();
@@ -1210,9 +1270,11 @@
         }
       }
 
-      function setMode(newMode) {
+      function setMode(newMode, auto) {
         pauseTimer();
         mode = newMode;
+        celebrate = !!auto && newMode === "break";
+        nadEndShown = false;
         if (mode === "study") {
           body.classList.remove("mode-break");
           body.classList.add("mode-study");
@@ -1235,6 +1297,7 @@
           remainingSeconds = totalSeconds;
           hideNadCorner();
         }
+        setQuote(0);
         render();
       }
 
@@ -1259,7 +1322,7 @@
             sessions++;
             localStorage.setItem("tesi_sessions", String(sessions));
             sessionCountEl.textContent = sessions;
-            setMode("break");
+            setMode("break", true);
             startTimer();
           } else {
             setMode("study");
@@ -1293,6 +1356,8 @@
       function resetTimer() {
         pauseTimer();
         remainingSeconds = totalSeconds;
+        celebrate = false;
+        nadEndShown = false;
         render();
       }
 
@@ -1321,8 +1386,7 @@
       tabBreak.addEventListener("click", () => setMode("break"));
 
       btnNextQuote.addEventListener("click", () => {
-        quoteIndex = (quoteIndex + 1) % QUOTES.length;
-        quoteText.textContent = QUOTES[quoteIndex];
+        setQuote(quoteIndex + 1);
       });
 
       btnToggleNad.addEventListener("click", () => {
@@ -1331,12 +1395,9 @@
         updateNadToggleUI();
       });
 
-      nadCorner.addEventListener("click", () => {
-        if (!nadDisabled) showNadCorner();
-      });
-
       updateTabLabels();
       updateNadToggleUI();
+      setQuote(0);
       render();
     })();
   </script>
