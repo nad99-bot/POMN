@@ -371,6 +371,7 @@
     }
 
     #deskCoffee { transition: opacity 0.45s ease; }
+    #nadBreakSeatedSmile, #nadBreakStretch, #herSmileFace { transition: opacity 0.35s ease; }
 
     @keyframes kissFloat {
       0% { transform: translateY(0) scale(0.7); opacity: 0; }
@@ -465,7 +466,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      min-height: 62px;
+      height: 92px;
+      overflow: hidden;
     }
 
     .quote-text {
@@ -493,6 +495,8 @@
     .quote-refresh:active { transform: scale(0.92); }
 
     .quote-text { transition: opacity 0.3s ease; }
+    .quote-text.long { font-size: 12px; }
+    .quote-author { display: none; font-size: 11px; color: var(--pink-soft); margin-top: 3px; opacity: 0.85; }
     .quote-text.fade { opacity: 0; }
 
     .controls {
@@ -543,6 +547,9 @@
       padding-top: 2px;
       z-index: 15;
     }
+
+    .made-by { font-size: 11px; color: var(--muted); }
+    .app-version { font-size: 10px; opacity: 0.6; margin-left: 2px; }
 
     .btn-nad-toggle {
       border: 1px solid var(--border);
@@ -866,6 +873,12 @@
             <path d="M16 18 C15 34 16 50 19 57 C25 59 37 59 43 57 C46 50 47 34 46 18 C44 6 18 6 16 18 Z" fill="#2c1810"/>
             <path d="M23 14 Q31 12 39 14" fill="none" stroke="#5c3826" stroke-width="2" stroke-linecap="round"/>
             <rect x="36" y="24" width="7" height="3" rx="1.5" fill="#fbcfe8"/>
+          <g id="herSmileFace" style="opacity: 0;">
+              <ellipse cx="42" cy="24" rx="6.5" ry="9.5" fill="#f1b27a"/>
+              <circle cx="44.5" cy="21" r="1.6" fill="#18181b"/>
+              <path d="M40 28 Q44 32 47 27" fill="none" stroke="#b4534a" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="41" cy="26" r="2" fill="#f9a8d4" opacity="0.7"/>
+            </g>
           </g>
 
           <g id="nadBreakSeatedBack" transform="translate(148, 54)" style="opacity: 0;">
@@ -882,6 +895,37 @@
             <circle cx="24" cy="27" r="5.5" fill="#2b1b14"/>
             <circle cx="31" cy="28" r="5.5" fill="#2b1b14"/>
             <circle cx="38" cy="27" r="5.5" fill="#2b1b14"/>
+          </g>
+
+          <g id="nadBreakSeatedSmile" transform="translate(148, 54)" style="opacity: 0;">
+            <path d="M13 38 C13 31 49 31 49 38 L52 66 L10 66 Z" fill="#262626"/>
+            <path d="M13 38 L8 58 L15 60 L18 42 Z" fill="#262626"/>
+            <path d="M49 38 L54 58 L47 60 L44 42 Z" fill="#262626"/>
+            <path d="M20 34 Q31 44 42 34 L39 43 Q31 48 23 43 Z" fill="#1c1c1c"/>
+            <circle cx="31" cy="20" r="14" fill="#e59856"/>
+            <circle cx="31" cy="10" r="7" fill="#2b1b14"/><circle cx="40" cy="14" r="6.5" fill="#2b1b14"/><circle cx="43" cy="22" r="6" fill="#2b1b14"/><circle cx="39" cy="29" r="5.5" fill="#2b1b14"/><circle cx="23" cy="9" r="6" fill="#2b1b14"/><circle cx="19" cy="13" r="4.6" fill="#2b1b14"/>
+            <circle cx="21" cy="21" r="2.6" fill="#ffffff"/><circle cx="20.4" cy="21.2" r="1.5" fill="#18181b"/>
+            <path d="M18 27.5 Q22 31.5 27 27" fill="none" stroke="#3f2316" stroke-width="1.7" stroke-linecap="round"/>
+          </g>
+
+          <g id="nadBreakStretch" transform="translate(146, 50)" style="opacity: 0;">
+            <rect x="16" y="68" width="8" height="30" rx="4" fill="#262626"/>
+            <rect x="27" y="68" width="8" height="30" rx="4" fill="#262626"/>
+            <ellipse cx="19" cy="100" rx="7" ry="4" fill="#262626"/>
+            <ellipse cx="31" cy="100" rx="7" ry="4" fill="#262626"/>
+            <rect x="13" y="100" width="12" height="2.5" rx="1.2" fill="#ffffff"/>
+            <rect x="25" y="100" width="12" height="2.5" rx="1.2" fill="#ffffff"/>
+            <rect x="13" y="38" width="24" height="33" rx="8" fill="#262626"/>
+            <path d="M16 37 Q25 43 34 37" fill="none" stroke="#171717" stroke-width="2.5"/>
+            <line x1="22" y1="41" x2="22" y2="51" stroke="#52525b" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="28" y1="41" x2="28" y2="51" stroke="#52525b" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M15 43 L6 8" stroke="#262626" stroke-width="7" stroke-linecap="round"/><circle cx="5" cy="3" r="4.5" fill="#e59856"/>
+            <path d="M36 43 L45 8" stroke="#262626" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="3" r="4.5" fill="#e59856"/>
+            <circle cx="25" cy="23" r="14" fill="#e59856"/>
+            <circle cx="15" cy="14" r="5.5" fill="#2b1b14"/><circle cx="21" cy="10" r="6" fill="#2b1b14"/><circle cx="29" cy="10" r="6" fill="#2b1b14"/><circle cx="35" cy="14" r="5.5" fill="#2b1b14"/><circle cx="25" cy="12" r="5.5" fill="#2b1b14"/>
+            <path d="M16.5 22 Q20 18.5 23.5 22" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M26.5 22 Q30 18.5 33.5 22" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="25" cy="30" rx="3.6" ry="4.2" fill="#3f2316"/>
           </g>
 
           <g id="ollyBreak" transform="translate(84, 160)">
@@ -964,7 +1008,7 @@
     </div>
 
     <div class="quote-card">
-      <p class="quote-text" id="quoteText">Un paragrafo alla volta e questa tesi prende forma ✨</p>
+      <p class="quote-text" id="quoteText"><span id="quoteMain">Un paragrafo alla volta e questa tesi prende forma ✨</span><span class="quote-author" id="quoteAuthor"></span></p>
       <button class="quote-refresh" id="btnNextQuote" type="button" aria-label="Nuova frase">↻</button>
     </div>
 
@@ -974,7 +1018,7 @@
     </div>
 
     <footer class="bottom-bar">
-      <span>Zero suoni · Solo focus</span>
+      <span class="made-by">Made with ♥️ by Nad <span class="app-version" id="appVersion"></span></span>
       <button class="btn-nad-toggle" id="btnToggleNad" type="button">Disattiva Nad</button>
     </footer>
   </div>
@@ -1042,6 +1086,29 @@
         <circle cx="114" cy="138" r="14" fill="rgba(244,114,182,0.22)" stroke="#f472b6" stroke-width="3.5"/>
         <circle cx="140" cy="168" r="10" fill="#e59856"/>
       </g>
+      <g id="poseEar" style="display:none;">
+        <ellipse cx="96" cy="189" rx="13" ry="8" fill="#e59856"/>
+        <path d="M126 148 L146 112" stroke="#262626" stroke-width="15" stroke-linecap="round"/>
+        <ellipse cx="150" cy="96" rx="9" ry="14" fill="#e59856" transform="rotate(18 150 96)"/>
+        <path d="M141 86 Q150 80 156 90" fill="none" stroke="#c87a3b" stroke-width="2.4" stroke-linecap="round"/>
+        <g fill="none" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"><path d="M160 70 Q168 78 160 86"/><path d="M165 62 Q178 78 165 94"/></g>
+      </g>
+      <g id="poseParty" style="display:none;">
+        <path d="M46 150 L22 112" stroke="#262626" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="19" cy="104" r="11.5" fill="#e59856"/>
+        <path d="M124 150 L148 112" stroke="#262626" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="151" cy="104" r="11.5" fill="#e59856"/>
+        <rect x="14" y="30" width="7" height="4" rx="1.5" fill="#f472b6" transform="rotate(30 14 30)"/><rect x="40" y="10" width="7" height="4" rx="1.5" fill="#fde047" transform="rotate(-20 40 10)"/><rect x="150" y="18" width="7" height="4" rx="1.5" fill="#f472b6" transform="rotate(40 150 18)"/><rect x="126" y="34" width="7" height="4" rx="1.5" fill="#fde047" transform="rotate(-35 126 34)"/><rect x="8" y="74" width="7" height="4" rx="1.5" fill="#fde047" transform="rotate(20 8 74)"/><rect x="160" y="60" width="7" height="4" rx="1.5" fill="#a5f3fc" transform="rotate(-25 160 60)"/><rect x="70" y="6" width="7" height="4" rx="1.5" fill="#a5f3fc" transform="rotate(15 70 6)"/><rect x="100" y="12" width="7" height="4" rx="1.5" fill="#f472b6" transform="rotate(-40 100 12)"/>
+        <path d="M70 102 Q85 124 100 102 Z" fill="#3f2316"/><path d="M76 110 Q85 118 94 110 Q85 113 76 110Z" fill="#f08a8a"/>
+      </g>
+      <g id="poseClap" style="display:none;">
+        <path d="M46 150 L76 172" stroke="#262626" stroke-width="15" stroke-linecap="round"/>
+        <path d="M124 150 L94 172" stroke="#262626" stroke-width="15" stroke-linecap="round"/>
+        <ellipse cx="82" cy="170" rx="9" ry="11" fill="#e59856" transform="rotate(-20 82 170)"/>
+        <ellipse cx="88" cy="170" rx="9" ry="11" fill="#e59856" transform="rotate(20 88 170)"/>
+        <g stroke="#f9a8d4" stroke-width="3.2" stroke-linecap="round"><path d="M62 150 L52 142"/><path d="M108 150 L118 142"/><path d="M85 150 L85 138"/><path d="M70 144 L64 132"/><path d="M100 144 L106 132"/></g>
+        <path d="M70 102 Q85 124 100 102 Z" fill="#3f2316"/><path d="M76 110 Q85 118 94 110 Q85 113 76 110Z" fill="#f08a8a"/>
+      </g>
     </svg>
   </div>
 
@@ -1049,9 +1116,10 @@
     (function () {
       // TEST_MODE = true  -> versione di prova: 20 secondi di studio e 20 di pausa
       const TEST_MODE = false;
+      const APP_VERSION = "1.0";
       const TIMING = TEST_MODE
-        ? { unit: 1,  e1: 2, e2: 4, e3: 7,  base: 2,  d: 3, nadFirst: 5,  nadEnd: 5 }
-        : { unit: 60, e1: 4, e2: 8, e3: 15, base: 56, d: 7, nadFirst: 10, nadEnd: 60 };
+        ? { unit: 1,  e1: 2, e2: 4, e3: 7,  base: 2,  d: 3, nadFirst: 5,  nadEnd: 5,  smileLen: 2, stretchLen: 3 }
+        : { unit: 60, e1: 4, e2: 8, e3: 15, base: 56, d: 7, nadFirst: 10, nadEnd: 60, smileLen: 7, stretchLen: 7 };
 
       function checkIsIPhone() {
         const ua = navigator.userAgent || "";
@@ -1084,21 +1152,28 @@
       // Frasi per lo studio (la frase "TikTok" resta solo nel fumetto di Nad)
       const STUDY_QUOTES = [
         "Un paragrafo alla volta e questa tesi prende forma ✨",
-        "Chiudi i reel per 25 minuti: poi c'è la pausa caffè ☕",
         "Non serve che sia perfetto oggi, basta che vada avanti.",
         "Ogni pagina scritta è un passo più vicino alla corona d'alloro 🌿",
         "Sei più brava e preparata di quanto pensi, forza!",
-        "Mani sulla tastiera, testa sul capitolo: spacchi tutto 💪"
+        { t: "Diventa sempre più facile. Ma devi farlo ogni giorno, è quella la parte difficile. Però poi diventa più facile.", a: "BoJack Horseman" },
+        { t: "Scrivi una pagina al giorno; in un anno avrai un libro.", a: "Gustave Flaubert" },
+        { t: "La prima bozza di qualsiasi cosa è una schifezza.", a: "Ernest Hemingway" },
+        { t: "Non preoccuparti se non vedi ancora la fine. La luce si vede solo quando sei già arrivato in fondo al tunnel.", a: "Haruki Murakami" },
+        { t: "Non c'è alcuna ragione di avere fretta, ma non c'è nemmeno alcuna ragione di fermarsi.", a: "Italo Calvino" },
+        { t: "Un passo alla volta, un pugno alla volta, una ripresa alla volta.", a: "Creed" },
+        "Chianu chianu s'abbia lu ciucciu.",
+        "A fatica vince la fatìa.",
+        "Nun c'è salita senza scesa."
       ];
 
       // Frasi per la pausa
       const BREAK_QUOTES = [
         "Nad ti ha portato il caffè ☕",
-        "Respira, bevi e stai un attimo ferma 🌿",
         "Bevi un po' d'acqua 💧",
         "Alzati e stiracchiati, te lo meriti.",
         "Guarda lontano per 20 secondi: riposa gli occhi 👀",
-        "Niente telefono: questa pausa è solo tua 💕"
+        "Ti porterò a spaccare qualcosa, avrai la tua vendetta 🏒",
+        "Ricorda che se ti serve qualcosa io ci sono 🙋🏽‍♂️"
       ];
 
       // Prima apparizione (a 24:50): sempre questa
@@ -1111,6 +1186,9 @@
         { pose: "poseWave",  wink: true,  text: "Un paragrafo alla volta, non serve fare tutto adesso." },
         { pose: "poseWave", wink: true,  text: "Stai andando bene, tieni il ritmo ancora un po'." },
         { pose: "poseLens",  wink: false, text: "Raddrizza la schiena." },
+        { pose: "poseEar",   wink: false, text: "Sento ticchettare... tastiera o telefono? 👂" },
+        { pose: "poseParty", wink: false, text: "Un altro pezzo fatto! 🎉" },
+        { pose: "poseClap",  wink: false, text: "Bravissima, continua così! 👏" },
         { pose: "poseLens",  wink: false, text: "Stai scrivendo o sei su TikTok? 🔍" }
       ];
 
@@ -1161,6 +1239,8 @@
       const modeLabel = document.getElementById("modeLabel");
       const timeDisplay = document.getElementById("timeDisplay");
       const quoteText = document.getElementById("quoteText");
+      const quoteMain = document.getElementById("quoteMain");
+      const quoteAuthor = document.getElementById("quoteAuthor");
       const btnNextQuote = document.getElementById("btnNextQuote");
       const btnStartPause = document.getElementById("btnStartPause");
       const btnReset = document.getElementById("btnReset");
@@ -1171,6 +1251,9 @@
       const sceneSpeech = document.getElementById("sceneSpeech");
       const nadBreakStanding = document.getElementById("nadBreakStanding");
       const nadBreakSeatedBack = document.getElementById("nadBreakSeatedBack");
+      const nadBreakSeatedSmile = document.getElementById("nadBreakSeatedSmile");
+      const nadBreakStretch = document.getElementById("nadBreakStretch");
+      const herSmileFace = document.getElementById("herSmileFace");
       const deskCoffee = document.getElementById("deskCoffee");
       const nadCarriedCoffee = document.getElementById("nadCarriedCoffee");
       const kissHeart = document.getElementById("kissHeart");
@@ -1188,7 +1271,12 @@
       function setQuote(i) {
         const list = currentQuotes();
         quoteIndex = ((i % list.length) + list.length) % list.length;
-        quoteText.textContent = list[quoteIndex];
+        const q = list[quoteIndex];
+        const isObj = typeof q === "object";
+        quoteMain.textContent = isObj ? "“" + q.t + "”" : q;
+        quoteAuthor.textContent = isObj ? "— " + q.a : "";
+        quoteAuthor.style.display = isObj ? "block" : "none";
+        quoteText.classList.toggle("long", (isObj ? q.t.length : q.length) > 85);
       }
 
       // Le frasi cambiano da sole ogni 45 secondi (con dissolvenza)
@@ -1256,6 +1344,14 @@
         if (celebrate && elapsed < TIMING.e2) sceneBreak.classList.add("olly-awake");
         sceneSpeech.classList.remove("show");
         kissHeart.style.opacity = "0";
+        nadBreakSeatedSmile.style.opacity = "0";
+        nadBreakStretch.style.opacity = "0";
+        herSmileFace.style.opacity = "0";
+
+        // finestre di tempo: scambio di sorrisi appena seduto, stiracchiata a metà pausa
+        const smileEnd = TIMING.e3 + TIMING.smileLen;
+        const stretchStart = TEST_MODE ? smileEnd : Math.max(smileEnd + 2, Math.floor(breakTotalSec / 2 - TIMING.stretchLen / 2));
+        const stretchEnd = stretchStart + TIMING.stretchLen;
 
         if (elapsed < TIMING.e1) {
           sceneBreak.classList.add("door-open");
@@ -1292,8 +1388,23 @@
           sceneSpeech.classList.add("show");
         } else if (remainingSeconds > TIMING.base + 2 * TIMING.d) {
           nadBreakStanding.style.opacity = "0";
-          nadBreakSeatedBack.style.opacity = "1";
           deskCoffee.style.opacity = "1";
+          if (elapsed < smileEnd) {
+            // scambio di sorrisi
+            nadBreakSeatedBack.style.opacity = "0";
+            nadBreakSeatedSmile.style.opacity = "1";
+            herSmileFace.style.opacity = "1";
+            sceneBreak.classList.add("kissing");
+            kissHeart.style.opacity = "1";
+          } else if (elapsed >= stretchStart && elapsed < stretchEnd) {
+            // stiracchiata
+            nadBreakSeatedBack.style.opacity = "0";
+            nadBreakStretch.style.opacity = "1";
+            sceneSpeech.textContent = "Alzati e stiracchiati, te lo meriti! 🙆";
+            sceneSpeech.classList.add("show");
+          } else {
+            nadBreakSeatedBack.style.opacity = "1";
+          }
         } else if (remainingSeconds > TIMING.base + TIMING.d) {
           nadBreakSeatedBack.style.opacity = "0";
           deskCoffee.style.opacity = "1";
@@ -1353,7 +1464,7 @@
         if (nadDisabled || mode !== "study" || !isRunning) return;
         const item = forcedItem || pickRandomNad();
 
-        ["poseWave", "poseLens"].forEach((id) => {
+        ["poseWave", "poseLens", "poseEar", "poseParty", "poseClap"].forEach((id) => {
           document.getElementById(id).style.display = id === item.pose ? "block" : "none";
         });
         document.getElementById("nadEyesOpen").style.display = item.wink ? "none" : "block";
@@ -1554,6 +1665,8 @@
         updateNadToggleUI();
       });
 
+      document.getElementById("appVersion").textContent = "v" + APP_VERSION + (TEST_MODE ? " · PROVA" : "");
+
       if (TEST_MODE) {
         const testPresets = [[20, 20], [30, 15], [60, 30]];
         presetBtns.forEach((btn, i) => {
@@ -1562,7 +1675,6 @@
           btn.textContent = testPresets[i][0] + "/" + testPresets[i][1];
         });
         presetBtns.forEach((btn, i) => btn.classList.toggle("active", i === 0));
-        document.querySelector(".bottom-bar span").textContent = "PROVA · tempi in secondi";
         document.title = "Study with Olly (PROVA)";
       }
 
